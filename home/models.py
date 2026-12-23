@@ -14,6 +14,7 @@ class Setting(ImageCompressionMixin, models.Model):
     testmonial_bg = models.ImageField(upload_to='logo/')
     header_footer_color = models.CharField(max_length=150, blank=True)
     text_color = models.CharField(max_length=150, blank=True)
+    button_text_color = models.CharField(max_length=150, blank=True)
     button_color = models.CharField(max_length=150, blank=True)
     rera_color = models.CharField(max_length=150, blank=True)
     rera_number = models.CharField(max_length=150, blank=True)
@@ -84,6 +85,20 @@ class Slider(models.Model):
 
     def __str__(self):
         return self.title
+
+class Banner_Offers(models.Model):
+    title = models.CharField(max_length=200)
+    image = models.ImageField(upload_to='slider/')
+    url = models.CharField(max_length=10000, blank=True)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['order']
+        verbose_name_plural = 'Banner Section'
+
+    def __str__(self):
+        return self.title    
 
 class Leadership(models.Model):
     name = models.CharField(max_length=100, help_text="Full name of the team member")

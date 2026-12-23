@@ -347,13 +347,6 @@ class WhyInvest(models.Model):
 
     def __str__(self):
         return f"Why Invest - {self.pk}"
-
-class BankOffer(models.Model):
-    Project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="amenities")
-    bank = models.ForeignKey(Bank, on_delete=models.CASCADE, related_name="amenities")
-    
-    def __str__(self):
-        return f"{self.Project.project_name} - {self.bank.title}"
 class BankOffer(models.Model):
     Project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="bank_offers")
     bank = models.ForeignKey(Bank, on_delete=models.CASCADE, related_name="bank_offers")

@@ -2,6 +2,9 @@ from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.db.models import Q, Min, Max
+from urllib.parse import urlencode
+from django.urls import reverse
+from user.models import Developer
 from django.http import JsonResponse
 
 from home.models import Setting
@@ -12,7 +15,7 @@ from utility.models import (
 )
 from .models import (
     Project, Configuration, Gallery, RERA_Info, BookingOffer, Overview,
-    USP, Amenities, Header, WelcomeTo, Connectivity, WhyInvest, Enquiry, ProjectFAQ
+    USP, Amenities, Header, WelcomeTo, Connectivity, WhyInvest, Enquiry, ProjectFAQ,
 )
 
 def index(request):
@@ -105,7 +108,7 @@ def search_projects(request):
         amenity_list = [a.strip() for a in amenities.split(",") if a.strip()]
         if amenity_list:
             projects = projects.filter(
-                project_amenities__amenities__title__in=amenity_list
+                amenities__amenities__title__in=amenity_list
             ).distinct()
 
     # 🚧 Status
@@ -126,7 +129,7 @@ def search_projects(request):
 
     # ⚡ Optimize + Pagination
     projects = projects.select_related("city", "locality", "developer")\
-        .prefetch_related("project_amenities__amenities")\
+        .prefetch_related("amenities__amenities")\
         .order_by("-create_at")
 
     paginator = Paginator(projects, 9)
@@ -147,7 +150,33 @@ def search_projects(request):
     }
 
     return render(request, "projects/residential_list.html", context)
-   
+
+def search_suggestions(request):
+    q = request.GET.get("q", "").strip()
+    if len(q) < 2:
+        return JsonResponse({"results": []})
+
+    results = []
+    search_url = reverse("search_projects")
+
+    for p in Project.objects.filter(
+        active=True, project_name__icontains=q, slug__isnull=False
+    )[:5]:
+        results.append({"name": p.project_name, "type": "Project", "url": p.get_absolute_url()})
+
+    developers = Developer.objects.filter(
+        name__icontains=q, project__active=True
+    ).distinct()[:4]
+    for d in developers:
+        results.append({"name": d.name, "type": "Developer",
+                        "url": f"{search_url}?{urlencode({'developer': d.slug})}"})
+
+    for loc in Locality.objects.filter(name__icontains=q)[:5]:
+        results.append({"name": loc.name, "type": "Locality",
+                        "url": f"{search_url}?locality={loc.id}"})
+
+    return JsonResponse({"results": results})
+
 def residential_projects(request):
     settings_obj = Setting.objects.first()
 
@@ -231,7 +260,7 @@ def residential_projects(request):
         selected_amenities_list = [a.strip() for a in amenities.split(",") if a.strip()]
         if selected_amenities_list:
             projects = projects.filter(
-                project_amenities__amenities__title__in=selected_amenities_list
+                amenities__amenities__title__in=selected_amenities_list
             ).distinct()
 
     # 📜 RERA
@@ -239,7 +268,7 @@ def residential_projects(request):
         projects = projects.filter(rera__registration_no__isnull=False).exclude(rera__registration_no="")
 
     projects = projects.select_related("city", "locality", "developer")\
-        .prefetch_related("project_amenities__amenities", "configurations")\
+        .prefetch_related("amenities__amenities", "configurations")\
         .order_by("-create_at")\
         .distinct()
 
@@ -311,8 +340,8 @@ def project_details(request, id, slug):
         )[:8]
 
     # ✅ AMENITIES
-    project_amenities = project.project_amenities.all().distinct()
-    has_balcony = project.configurations.filter(balcony=True).exists()
+    amenities = project.amenities.all().distinct()
+    has_balcony = project.balcony
     project_faqs = project.faqs.all()
     bank_offers = project.bank_offers.all()
 
@@ -325,7 +354,7 @@ def project_details(request, id, slug):
         "max_price": price_range["max_price"],
         "related_projects": related_projects,
         "bank_offers": bank_offers,
-        "project_amenities": project_amenities,
+        "amenities": amenities,
         "project_faqs": project_faqs,   # ✅ ADD THIS
         "has_balcony": has_balcony,   
     }

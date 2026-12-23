@@ -12,7 +12,7 @@ from utility.models import Locality,PropertyType,City,Bank,ProjectAmenities
 from blog.models import Blog, Category
 from rent.models import RentalProperty
 from .models import (
-    Setting, Slider, Testimonial, About, Leadership,
+    Setting, Slider, Testimonial, About, Leadership,Banner_Offers, Slider,
     Contact_Page, FAQ, Our_Team,Why_Choose,ImpactMetric, Service, FooterLink,ContactEnquiry, PossessionMetric
 )
 from user.models import Developer 
@@ -59,6 +59,8 @@ def index(request):
     blogs = Blog.objects.filter(is_published=True).order_by("-published_date", "-created_at")[:3]
     about_page = About.objects.filter(is_active=True).first()
     possession_metric = PossessionMetric.objects.first()
+    banner_offers = Banner_Offers.objects.all()
+    slider = Slider.objects.all()
     impact_metrics = ImpactMetric.objects.all()
     amenities = ProjectAmenities.objects.all()
     footerlink = FooterLink.objects.filter( is_active=True, parent__isnull=True).prefetch_related("children").order_by("order")
@@ -82,11 +84,13 @@ def index(request):
         "cities": cities,
         "current_city": current_city,
         "project_featured": project_featured,
+        "slider": slider,
         "new_launch_residential": new_launch_residential,
         "new_launch_commercial": new_launch_commercial,
         "featured_developers": featured_developers,
         "featured_locality": featured_locality,
         "possession_metric": possession_metric,
+        "banner_offers": banner_offers,
         "bank": bank,
         "blogs": blogs,
         "about_page": about_page,

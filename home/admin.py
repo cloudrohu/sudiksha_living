@@ -3,7 +3,7 @@ from django.utils.html import mark_safe
 from .models import (
     Setting, Slider, Leadership, Why_Choose,
     About, Contact_Page, Our_Team,
-    Testimonial, FAQ, ImpactMetric, Service, FooterLink , ContactEnquiry, PossessionMetric
+    Testimonial, FAQ, ImpactMetric, Service, FooterLink , ContactEnquiry, PossessionMetric, Banner_Offers
 )
 from import_export.admin import ImportExportModelAdmin
 
@@ -38,6 +38,7 @@ class SettingAdmin(ImportExportModelAdmin):
             "fields": (
                 "header_footer_color",
                 "text_color",
+                "button_text_color",
                 "button_color",
                 "rera_color",
             )
@@ -115,6 +116,13 @@ class SliderAdmin(ImportExportModelAdmin):
     search_fields = ("title", "subtitle")
     list_filter = ("is_active",)
     ordering = ("order",)
+
+@admin.register(Banner_Offers)
+class Banner_OffersAdmin(ImportExportModelAdmin):
+    list_display = ("title",)
+    search_fields = ("title",)
+
+
 @admin.register(ContactEnquiry)
 class ContactEnquiryAdmin(ImportExportModelAdmin):
     list_display = ("type","name", "email", "phone", "created_at")
