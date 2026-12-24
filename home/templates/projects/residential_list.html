@@ -57,9 +57,9 @@
     <h1 class="text-3xl md:text-5xl font-bold">PROJECTS LISTING</h1>
     <nav class="mt-3 text-sm md:text-base">
       <ol class="flex justify-center space-x-2">
-        <li><a href="/" class="hover:text-orange-400">Home</a></li>
+        <li><a href="/" class="hover:text-[#02AA6C]">Home</a></li>
         <li>/</li>
-        <li class="text-orange-400">Projects Listing</li>
+        <li class="text-[#02AA6C]">Projects Listing</li>
       </ol>
     </nav>
   </div>
@@ -185,7 +185,7 @@
 
               {% if bhk_choices|length > 5 %}
               <button id="bhkMoreBtn" type="button" onclick="showMoreBhk()"
-                  class="text-sm text-orange-600 font-medium hover:underline mt-2">
+                  class="text-sm text-[#02AA5C] font-medium hover:underline mt-2">
                   + {{ bhk_choices|length|add:"-5" }} more
               </button>
               {% endif %}
@@ -266,7 +266,7 @@
       </div>
 
       <!-- ================= SUBMIT ================= -->
-      <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3">
+      <button type="submit" class="w-full bg-[#02AA5C] hover:bg-orange-600 text-white font-semibold py-3">
         Filter Properties
       </button>
 
@@ -274,7 +274,7 @@
         
       <!-- ================= FILTER BUTTON ================= -->
       <div class="fixed bottom-0 left-0 right-0 p-3 bg-white shadow-lg md:hidden z-50">
-        <button type="submit" form="filterForm" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl">
+        <button type="submit" form="filterForm" class="w-full bg-[#02AA5C] hover:bg-orange-600 text-white font-semibold py-3 rounded-xl">
           Search Properties
         </button>
       </div>
@@ -286,26 +286,26 @@
 
     <div class="flex items-center gap-2 bg-white shadow p-3 mb-4">
 
-      <button id="listViewBtn" class="bg-orange-500 text-white p-2">
+      <button id="listViewBtn" class="bg-[#02AA5C] text-white p-2">
         <i class="fas fa-list"></i>
       </button>
 
       <!-- Grid Button (Desktop only) -->
-      <button id="gridViewBtn" class="hidden sm:hidden md:inline-flex items-center justify-center bg-gray-200 text-gray-700 p-[12px] hover:bg-orange-100 hover:text-orange-600 transition">
+      <button id="gridViewBtn" class="hidden sm:hidden md:inline-flex items-center justify-center bg-gray-200 text-gray-700 p-[12px] hover:bg-orange-100 hover:text-[#02AA5C] transition">
         <i class="fas fa-th"></i>
       </button>
 
-      <span class="font-semibold text-orange-600">
+      <span class="font-semibold text-[#02AA5C]">
         Properties
       </span>
 
     </div>
 
-    <!-- ✅ List View -->
+    <!-- List View -->
     <div id="listView" class="space-y-6">
       {% for project in projects %}
 
-        <div class="flex flex-col sm:flex-row bg-white  shadow border p-3 hover:border-orange-500 hover:shadow-xl transition-all ">
+        <div class="flex flex-col sm:flex-row sm:items-stretch bg-white shadow border p-3 hover:border-orange-500 hover:shadow-xl transition-all">
 
           <a href="{{ project.get_absolute_url }}">
           <!-- Project Image -->
@@ -318,7 +318,7 @@
           </a>
 
           <!-- Right Section -->
-          <div class="sm:ml-5 sm:mt-0 flex-1 space-y-2">
+          <div class="sm:ml-5 sm:mt-0 flex-1 flex flex-col">
 
           <!-- Title + Price + Location -->
           <div class="flex flex-col gap-1">
@@ -334,7 +334,7 @@
                 </h2>
 
                 <!-- Price -->
-                <span class="text-[18px] sm:text-xl font-bold text-orange-600 tracking-tight drop-shadow-sm">
+                <span class="text-[18px] sm:text-xl font-bold text-[#02AA5C] tracking-tight drop-shadow-sm">
                   {{ project.get_price_range }}
                 </span>
 
@@ -343,7 +343,7 @@
               <!-- Row 2: Location -->
               <p class="text-[13px] sm:text-sm text-gray-500 flex items-center gap-1 mt-1">
 
-                <i class="fas fa-map-marker-alt text-orange-500 text-[12px]"></i>
+                <i class="fas fa-map-marker-alt text-[#02AA5C] text-[12px]"></i>
 
                 <span class="leading-none">
                   {{ project.locality }}
@@ -363,7 +363,6 @@
           </div>
 
     
-        <!-- ================= CONFIGURATION CARD ================= -->
           <div class="config-card border bg-white">
             {% with project.configurations.all as configs %}
             {% if configs %}
@@ -455,49 +454,38 @@
 
           </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2.5 items-center">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-auto pt-3 items-end">
 
-              <!-- ================= DEVELOPER ================= -->
               {% if project.developer %}
               <div class="flex items-center gap-2">
+                  <span class="h-8 w-8 flex items-center justify-center rounded-full overflow-hidden border bg-gray-100">
+                      {% if project.developer.logo %}
+                          <img src="{{ project.developer.logo.url }}" alt="{{ project.developer.title }}" class="h-full w-full object-cover">
+                      {% else %}
+                          <i class="fas fa-building text-gray-400 text-sm"></i>
+                      {% endif %}
+                  </span>
 
-                <!-- Developer Logo -->
-                <span class="h-8 w-8 flex items-center justify-center rounded-full overflow-hidden border bg-gray-100">
-                  {% if project.developer.logo %}
-                    <img src="{{ project.developer.logo.url }}"
-                        alt="{{ project.developer.title }}"
-                        class="h-[90px] w-full object-cover">
-                  {% else %}
-                    <i class="fas fa-building text-gray-400 text-sm"></i>
-                  {% endif %}
-                </span>
-
-                <!-- Developer Name -->
-                <span class="text-blue-600 text-sm font-medium">
-                  By {{ project.developer.title }}
-                </span>
-
+                  <span class="text-blue-600 text-sm font-medium">
+                      By {{ project.developer.title }}
+                  </span>
               </div>
               {% endif %}
 
-
-              <!-- CTA BUTTONS -->
               <div class="flex gap-3 md:justify-end">
-
-                    <!-- View Details -->
-                    <a href="{{ project.get_absolute_url }}" target="_blank" class="flex-1 md:flex-none inline-flex items-center justify-center gap-2  px-4 py-2 bg-orange-500 text-white text-sm font-semibold  rounded-3xl hover:bg-orange-600 transition">
+                  <a href="{{ project.get_absolute_url }}" target="_blank" class="flex-1 md:flex-none inline-flex items-center justify-center px-4 py-2 bg-[#02AA5C] text-white text-sm font-semibold rounded-3xl hover:bg-orange-600 transition">
                       View Details
-                      
-                    </a>
+                  </a>
 
-                    <!-- Contact Us -->
-                    <a href="javascript:void(0)" data-project="{{ project.project_name }}" data-project-id="{{ project.id }}" class="openContactPopup flex-1 md:flex-none inline-flex items-center justify-center gap-2
-                    px-4 py-2 border border-orange-500 text-orange-600 text-sm font-semibold rounded-3xl hover:bg-orange-50 transition">
+                  <a href="javascript:void(0)" data-project="{{ project.project_name }}" data-project-id="{{ project.id }}" class="openContactPopup flex-1 md:flex-none inline-flex items-center justify-center px-4 py-2 border border-orange-500 text-[#02AA5C] text-sm font-semibold rounded-3xl hover:bg-orange-50 transition">
                       Contact Us
-                    </a>
+                  </a>
               </div>
-            </div>
+
           </div>
+
+          </div>
+        
         </div>
       
 
@@ -539,7 +527,7 @@
 
               <!-- LOCATION -->
               <p class="text-xs text-gray-500 flex items-center gap-1">
-                <i class="fas fa-map-marker-alt text-orange-500"></i>
+                <i class="fas fa-map-marker-alt text-[#02AA5C]"></i>
                 {{ project.locality }}, {{ project.city }}
               </p>
 
@@ -568,9 +556,9 @@
                     <button type="button"
                       class="bhk-tab pb-1 border-b-2
                       {% if forloop.first %}
-                        border-orange-500 text-orange-600
+                        border-orange-500 text-[#02AA5C]
                       {% else %}
-                        border-transparent hover:text-orange-600
+                        border-transparent hover:text-[#02AA5C]
                       {% endif %}"
                       data-target="grid-bhk-{{ project.id }}-{{ forloop.counter }}">
                       {{ group.grouper }}
@@ -667,13 +655,13 @@
 
               <!-- CTA -->
               <div class="flex gap-3 pt-2">
-                <a href="{{ project.get_absolute_url }}" class="flex-1 text-center px-3 py-2 bg-orange-500 text-white text-sm font-semibold rounded-full hover:bg-orange-600" target="_blank" >
+                <a href="{{ project.get_absolute_url }}" class="flex-1 text-center px-3 py-2 bg-[#02AA5C] text-white text-sm font-semibold rounded-full hover:bg-orange-600" target="_blank" >
                   View Details
                 </a>
 
                 <a href="javascript:void(0)"
                   class="flex-1 text-center px-3 py-2 border border-orange-500
-                          text-orange-600 text-sm font-semibold rounded-full">
+                          text-[#02AA5C] text-sm font-semibold rounded-full">
                   Contact
                 </a>
               </div>
@@ -808,7 +796,7 @@
 
       <!-- SUBMIT -->
       <button type="submit"
-              class="w-full bg-orange-500 text-white py-2.5 rounded-lg font-semibold">
+              class="w-full bg-[#02AA5C] text-white py-2.5 rounded-lg font-semibold">
         Submit Enquiry
       </button>
 
@@ -850,49 +838,49 @@
 
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+  document.addEventListener("DOMContentLoaded", function () {
 
-  const popup = document.getElementById("contactPopup");
-  const closeBtn = document.getElementById("closeContactPopup");
-  const projectNameText = document.getElementById("enquiryProjectName");
-  const projectIdInput = document.getElementById("projectIdInput");
-  const enquiryForm = document.getElementById("enquiryForm");
+    const popup = document.getElementById("contactPopup");
+    const closeBtn = document.getElementById("closeContactPopup");
+    const projectNameText = document.getElementById("enquiryProjectName");
+    const projectIdInput = document.getElementById("projectIdInput");
+    const enquiryForm = document.getElementById("enquiryForm");
 
-  document.querySelectorAll(".openContactPopup").forEach(btn => {
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
+    document.querySelectorAll(".openContactPopup").forEach(btn => {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
 
-      const projectName = this.dataset.project;
-      const projectId = this.dataset.projectId;
+        const projectName = this.dataset.project;
+        const projectId = this.dataset.projectId;
 
-      projectNameText.textContent = projectName;
-      projectIdInput.value = projectId;
+        projectNameText.textContent = projectName;
+        projectIdInput.value = projectId;
 
-      enquiryForm.action = `/projects/submit-enquiry/${projectId}/`;
+        enquiryForm.action = `/projects/submit-enquiry/${projectId}/`;
 
-      popup.classList.remove("hidden");
-      popup.classList.add("flex");
-      document.body.style.overflow = "hidden";
+        popup.classList.remove("hidden");
+        popup.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      });
     });
+
+    closeBtn.addEventListener("click", closePopup);
+
+    popup.addEventListener("click", e => {
+      if (e.target === popup) closePopup();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closePopup();
+    });
+
+    function closePopup() {
+      popup.classList.add("hidden");
+      popup.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
   });
-
-  closeBtn.addEventListener("click", closePopup);
-
-  popup.addEventListener("click", e => {
-    if (e.target === popup) closePopup();
-  });
-
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") closePopup();
-  });
-
-  function closePopup() {
-    popup.classList.add("hidden");
-    popup.classList.remove("flex");
-    document.body.style.overflow = "";
-  }
-
-});
 </script>
 
 <script>
@@ -973,7 +961,7 @@ document.addEventListener("click", function (e) {
 
   // reset tabs
   card.querySelectorAll(".bhk-tab").forEach(t => {
-    t.classList.remove("border-orange-500", "text-orange-600");
+    t.classList.remove("border-orange-500", "text-[#02AA5C]");
     t.classList.add("border-transparent", "text-gray-600");
   });
 
@@ -983,7 +971,7 @@ document.addEventListener("click", function (e) {
   });
 
   // activate
-  tab.classList.add("border-orange-500", "text-orange-600");
+  tab.classList.add("border-orange-500", "text-[#02AA5C]");
   tab.classList.remove("border-transparent", "text-gray-600");
 
   const panel = card.querySelector(`[data-panel="${tab.dataset.target}"]`);
@@ -1044,85 +1032,85 @@ document.addEventListener("click", function (e) {
 
 
 <style>
-/* Glass tabs */
-.bhk-tab {
-  backdrop-filter: blur(10px);
-  background: rgba(255,255,255,0.6);
-  color: #4b5563;
-}
+  /* Glass tabs */
+  .bhk-tab {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.6);
+    color: #4b5563;
+  }
 
-/* Active tab */
-.bhk-tab.active {
-  color: #16a34a;
-}
+  /* Active tab */
+  .bhk-tab.active {
+    color: #16a34a;
+  }
 
-/* Disabled tab */
-.bhk-disabled {
-  opacity: 0.4;
-  pointer-events: none;
-}
+  /* Disabled tab */
+  .bhk-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
 
-/* Gradient underline */
-.bhk-underline {
-  background: linear-gradient(90deg, #16a34a, #22c55e);
-  width: 0;
-  left: 0;
-  opacity: 0;
-  transition:
-    left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-</style>
+  /* Gradient underline */
+  .bhk-underline {
+    background: linear-gradient(90deg, #16a34a, #22c55e);
+    width: 0;
+    left: 0;
+    opacity: 0;
+    transition:
+      left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  </style>
 
 
-<style>
-      /* ================= BHK TABS SCROLL ================= */
-  .bhk-tabs {
-    overflow-x: auto;
+  <style>
+        /* ================= BHK TABS SCROLL ================= */
+    .bhk-tabs {
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #fb923c transparent;
+      padding-bottom: 6px;
+    }
+
+    .bhk-tabs::-webkit-scrollbar {
+      height: 5px;
+    }
+    .bhk-tabs::-webkit-scrollbar-thumb {
+      background: #fb923c;
+      border-radius: 10px;
+    }
+
+    /* ================= TAB STYLE ================= */
+    .bhk-tab {
+      position: relative;
+      padding: 6px 10px;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    .bhk-tab.active {
+      color: #fb923c;
+    }
+
+    /* ================= UNDERLINE ================= */
+    .bhk-underline {
+      left: 0;
+      width: 0;
+      background: #fb923c;
+      transition: all 0.3s ease;
+    }
+    .bhk-panel div {
     scrollbar-width: thin;
     scrollbar-color: #fb923c transparent;
-    padding-bottom: 6px;
   }
 
-  .bhk-tabs::-webkit-scrollbar {
-    height: 5px;
+  .bhk-panel div::-webkit-scrollbar {
+    width: 6px;
   }
-  .bhk-tabs::-webkit-scrollbar-thumb {
+  .bhk-panel div::-webkit-scrollbar-thumb {
     background: #fb923c;
     border-radius: 10px;
   }
-
-  /* ================= TAB STYLE ================= */
-  .bhk-tab {
-    position: relative;
-    padding: 6px 10px;
-    color: #374151;
-    white-space: nowrap;
-  }
-
-  .bhk-tab.active {
-    color: #fb923c;
-  }
-
-  /* ================= UNDERLINE ================= */
-  .bhk-underline {
-    left: 0;
-    width: 0;
-    background: #fb923c;
-    transition: all 0.3s ease;
-  }
-  .bhk-panel div {
-  scrollbar-width: thin;
-  scrollbar-color: #fb923c transparent;
-}
-
-.bhk-panel div::-webkit-scrollbar {
-  width: 6px;
-}
-.bhk-panel div::-webkit-scrollbar-thumb {
-  background: #fb923c;
-  border-radius: 10px;
-}
 
 </style>
 
@@ -1193,10 +1181,10 @@ document.addEventListener("click", function (e) {
         listView.classList.remove("hidden");
         gridView.classList.add("hidden");
 
-        listViewBtn.classList.add("bg-orange-500", "text-white");
+        listViewBtn.classList.add("bg-[#02AA5C]", "text-white");
         listViewBtn.classList.remove("bg-gray-200", "text-gray-700");
 
-        gridViewBtn.classList.remove("bg-orange-500", "text-white");
+        gridViewBtn.classList.remove("bg-[#02AA5C]", "text-white");
         gridViewBtn.classList.add("bg-gray-200", "text-gray-700");
       });
 
@@ -1204,11 +1192,11 @@ document.addEventListener("click", function (e) {
         gridView.classList.remove("hidden");
         listView.classList.add("hidden");
 
-        gridViewBtn.classList.add("bg-orange-500", "text-white");
+        gridViewBtn.classList.add("bg-[#02AA5C]", "text-white");
         gridViewBtn.classList.remove("bg-gray-200", "text-gray-700");
 
         
-        listViewBtn.classList.remove("bg-orange-500", "text-white");
+        listViewBtn.classList.remove("bg-[#02AA5C]", "text-white");
         listViewBtn.classList.add("bg-gray-200", "text-gray-700");
       });
 </script>

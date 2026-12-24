@@ -35,7 +35,7 @@
     <div>
       <img src="{{ settings_obj.logo.url }}" class="h-[18] object-contain mb-3 drop-shadow" style="height: 120px;">
       <p class="mt- text-sm text-[{{ settings_obj.rera_color }}] bg-orange-100 px-3 py-1 rounded-md inline-block">
-        <span class="font-semibold text-orange-600">RERA No.</span>
+        <span class="font-semibold text-[#02AA5C]">RERA No.</span>
         {{ settings_obj.rera_number }}
       </p>
       <p class="text-[15px]mb-3 leading-7 text-[{{ settings_obj.text_color }}]">
@@ -50,17 +50,17 @@
       <h3 class="font-semibold text-xl mb-3 text-[{{ settings_obj.text_color }}] tracking-wide">CONTACT US</h3>
 
       <p class="flex items-start gap-3 mb-3 text-[{{ settings_obj.text_color }}]">
-        <i class="fas fa-map-marker-alt text-orange-500 mt-1"></i>
+        <i class="fas fa-map-marker-alt text-[#02AA6C] mt-1"></i>
         {{ settings_obj.address }}
       </p>
 
       <p class="flex items-center gap-3 mb-3 text-[{{ settings_obj.text_color }}]">
-        <i class="fas fa-envelope text-orange-500"></i>
+        <i class="fas fa-envelope text-[#02AA6C]"></i>
         {{ settings_obj.email }}
       </p>
 
       <p class="flex items-center gap-3 mb-3 text-[{{ settings_obj.text_color }}]">
-        <i class="fas fa-phone-alt text-orange-500"></i>
+        <i class="fas fa-phone-alt text-[#02AA6C]"></i>
         {{ settings_obj.phone }}
       </p>
 
@@ -72,14 +72,14 @@
       <h3 class="font-semibold text-xl mb-3 text-[{{ settings_obj.text_color }}] tracking-wide">QUICK LINKS</h3>
 
       <ul class="space-y-2 text-sm">
-          <li><a href="/" class="text-[{{ settings_obj.text_color }}] hover:text-orange-600 transition">Home</a></li>
-          <li><a href="{% url "about" %}" class="text-[{{ settings_obj.text_color }}] hover:text-orange-600 transition">About Us</a></li>
-          <li><a href="{% url "contact" %}" class="text-[{{ settings_obj.text_color }}] hover:text-orange-600 transition">Contact Us</a></li>
-          <li><a href="{% url "services" %}" class="text-[{{ settings_obj.text_color }}] hover:text-orange-600 transition">Services</a></li>
-          <li><a href="{% url "privacy-policy" %}" class="text-[{{ settings_obj.text_color }}] hover:text-orange-600 transition">Privacy Policy</a></li>
-          <li><a href="{% url "terms_conditions" %}" class="text-[{{ settings_obj.text_color }}] hover:text-orange-600 transition">Terms & Conditions</a></li>
-          <li><a href="{% url "disclaimer" %}" class="text-[{{ settings_obj.text_color }}] hover:text-orange-600 transition">Disclaimer</a></li>
-          <li><a href="{% url "cookies" %}" class="text-[{{ settings_obj.text_color }}] hover:text-orange-600 transition">Cookies</a></li>
+          <li><a href="/" class="text-[{{ settings_obj.text_color }}] hover:text-[#02AA6C] transition">Home</a></li>
+          <li><a href="{% url "about" %}" class="text-[{{ settings_obj.text_color }}] hover:text-[#02AA6C] transition">About Us</a></li>
+          <li><a href="{% url "contact" %}" class="text-[{{ settings_obj.text_color }}] hover:text-[#02AA6C] transition">Contact Us</a></li>
+          <li><a href="{% url "services" %}" class="text-[{{ settings_obj.text_color }}] hover:text-[#02AA6C] transition">Services</a></li>
+          <li><a href="{% url "privacy-policy" %}" class="text-[{{ settings_obj.text_color }}] hover:text-[#02AA6C] transition">Privacy Policy</a></li>
+          <li><a href="{% url "terms_conditions" %}" class="text-[{{ settings_obj.text_color }}] hover:text-[#02AA6C] transition">Terms & Conditions</a></li>
+          <li><a href="{% url "disclaimer" %}" class="text-[{{ settings_obj.text_color }}] hover:text-[#02AA6C] transition">Disclaimer</a></li>
+          <li><a href="{% url "cookies" %}" class="text-[{{ settings_obj.text_color }}] hover:text-[#02AA6C] transition">Cookies</a></li>
             
 
       </ul>
@@ -99,19 +99,19 @@
       </p>
 
       <div class="flex gap-3 mt-5 text-2xl text-[{{ settings_obj.text_color }}]">
-        <a href="{{ settings_obj.facebook }}" target="_blank" class="hover:text-orange-600 transition">
+        <a href="{{ settings_obj.facebook }}" target="_blank" class="hover:text-[#02AA6C] transition">
           <i class="fab fa-facebook"></i>
         </a>
 
-        <a href="{{ settings_obj.twitter }}" target="_blank" class="hover:text-orange-600 transition">
+        <a href="{{ settings_obj.twitter }}" target="_blank" class="hover:text-[#02AA6C] transition">
           <i class="fab fa-twitter"></i> 
         </a>
 
-        <a href="{{ settings_obj.instagram_link }}" target="_blank" class="hover:text-orange-600 transition">
+        <a href="{{ settings_obj.instagram_link }}" target="_blank" class="hover:text-[#02AA6C] transition">
           <i class="fab fa-instagram"></i>
         </a>
         
-        <a href="{{ settings_obj.youtube }}" target="_blank" class="hover:text-orange-600 transition">
+        <a href="{{ settings_obj.youtube }}" target="_blank" class="hover:text-[#02AA6C] transition">
           <i class="fab fa-youtube"></i>
         </a>
 

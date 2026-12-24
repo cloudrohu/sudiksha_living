@@ -155,33 +155,28 @@ def about_page_view(request):
     return render(request, "home/about.html", context)
 
 def contact_view(request):
-
-    settings_obj = Setting.objects.first()
-    contact_content = Contact_Page.objects.first()
-
     if request.method == "POST":
+        if request.POST.get("website"):  # honeypot
+            return redirect("thank_you")
 
         form = ContactEnquiryForm(request.POST)
-
         if form.is_valid():
             form.save()
             return redirect("thank_you")
 
+        if request.POST.get("source") == "home":
+            for field, errors in form.errors.items():
+                messages.error(request, f"{field}: {' '.join(errors)}")
+            return redirect("/#enquiry")
     else:
         form = ContactEnquiryForm()
 
-    context = {
-        "settings_obj": settings_obj,
-        "contact_content": contact_content,
+    return render(request, "home/contact.html", {
+        "settings_obj": Setting.objects.first(),
+        "contact_content": Contact_Page.objects.first(),
         "form": form,
-    }
+    })
 
-    form = ContactEnquiryForm(request.POST)
-
-    if form.is_valid():
-        form.save()
-
-    return render(request, "home/contact.html", context)
 
 def faq_view(request):
     """Renders the FAQ page."""

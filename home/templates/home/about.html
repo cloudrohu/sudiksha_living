@@ -11,9 +11,9 @@
 <!-- 🟠 HERO SECTION -->
 <section class="relative h-[70vh] flex items-center justify-center text-white overflow-hidden">
   <div class="absolute inset-0 bg-cover bg-center animate-zoomHero" style="background-image:url('{{ about_page.home_bg.url|default:'/static/assets/images/hero/slid-1.webp' }}');"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-orange-800/40"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-green-800/40"></div>
   <div class="relative z-10 text-center max-w-3xl px-6" data-aos="fade-up">
-    <h1 class="text-5xl md:text-6xl font-extrabold mb-4 animate-fadeInDown">About <span class="text-orange-400">{{ settings_obj.site_name }}</span></h1>
+    <h1 class="text-5xl md:text-6xl font-extrabold mb-4 animate-fadeInDown">About <span class="text-green-400">{{ settings_obj.site_name }}</span></h1>
     <p class="text-lg opacity-90 leading-relaxed animate-fadeInUp">{{ about_page.subtitle|default:"Delivering trust, growth and innovation since 2008." }}</p>
   </div>
 </section>
@@ -30,12 +30,12 @@
 
 <!-- MISSION & VISION -->
 <section class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10">
-  <div class="bg-white shadow-xl rounded-xl p-10 hover:-translate-y-2 hover:shadow-2xl border-t-4 border-orange-500 transition-all duration-500" data-aos="fade-right">
-    <h2 class="text-2xl font-bold mb-3 text-orange-600">{{ about_page.our_mission_title|default:"Our Mission" }}</h2>
+  <div class="bg-white shadow-xl rounded-xl p-10 hover:-translate-y-2 hover:shadow-2xl border-t-4 border-green-600 transition-all duration-500" data-aos="fade-right">
+    <h2 class="text-2xl font-bold mb-3 text-green-600">{{ about_page.our_mission_title|default:"Our Mission" }}</h2>
     <div class="text-gray-600 leading-relaxed">{{ about_page.our_mission|safe }}</div>
   </div>
-  <div class="bg-white shadow-xl rounded-xl p-10 hover:-translate-y-2 hover:shadow-2xl border-t-4 border-orange-500 transition-all duration-500" data-aos="fade-left">
-    <h2 class="text-2xl font-bold mb-3 text-orange-600">{{ about_page.our_vision_title|default:"Our Vision" }}</h2>
+  <div class="bg-white shadow-xl rounded-xl p-10 hover:-translate-y-2 hover:shadow-2xl border-t-4 border-green-600 transition-all duration-500" data-aos="fade-left">
+    <h2 class="text-2xl font-bold mb-3 text-green-600">{{ about_page.our_vision_title|default:"Our Vision" }}</h2>
     <div class="text-gray-600 leading-relaxed">{{ about_page.our_vision|safe }}</div>
   </div>
 </section>
@@ -43,13 +43,13 @@
 <!-- LEADERSHIP -->
 <section class="bg-gray-100 py-20">
   <div class="max-w-7xl mx-auto px-6 text-center">
-    <h2 class="text-3xl font-bold mb-12" data-aos="fade-up">Meet Our <span class="text-orange-600">Leadership</span></h2>
+    <h2 class="text-3xl font-bold mb-12" data-aos="fade-up">Meet Our <span class="text-green-600">Leadership</span></h2>
     <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10">
       {% for leader in leaders %}
       <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group" data-aos="zoom-in">
         <div class="relative">
-          <img src="{{ leader.image.url }}" alt="{{ leader.name }}" loading="lazy" decoding="async" class="w-24 h-24 mx-auto rounded-full mb-4 border-4 border-orange-200 group-hover:border-orange-500 transition-transform duration-500 group-hover:rotate-3">
-          <div class="absolute inset-0 bg-orange-500/10 opacity-0 group-hover:opacity-100 rounded-full blur-md transition-all"></div>
+          <img src="{{ leader.image.url }}" alt="{{ leader.name }}" loading="lazy" decoding="async" class="w-24 h-24 mx-auto rounded-full mb-4 border-4 border-green-600 group-hover:border-green-600 transition-transform duration-500 group-hover:rotate-3">
+          <div class="absolute inset-0 bg-green-600/10 opacity-0 group-hover:opacity-100 rounded-full blur-md transition-all"></div>
         </div>
         <h3 class="font-semibold text-lg">{{ leader.name }}</h3>
         <p class="text-gray-500 text-sm">{{ leader.designation }}</p>
@@ -60,12 +60,12 @@
 </section>
 
 <!-- CTA -->
-<section class="relative bg-gradient-to-r from-orange-700 via-orange-600 to-orange-500 text-white py-24 text-center overflow-hidden">
+<section class="relative bg-gradient-to-r from-green-700 via-green-600 to-green-600 text-white py-24 text-center overflow-hidden">
   <div class="absolute inset-0 bg-[url('/static/assets/images/bg-pattern2.svg')] opacity-10 animate-moveBg"></div>
   <div class="relative z-10" data-aos="zoom-in-up">
     <h2 class="text-3xl font-bold mb-4">{{ about_page.looking_to_title|default:"Looking To Buy, Sell or Rent?" }}</h2>
     <p class="mb-6 text-lg">{{ about_page.looking_to_description|default:"Get in touch with Makaan Hub today and find your dream property." }}</p>
-    <a href="{{ about_page.looking_to_button_link|default:'#' }}" class="px-8 py-3 bg-white text-orange-600 font-semibold rounded-lg shadow hover:bg-gray-100 transition-all duration-300">{{ about_page.looking_to_button_text|default:"Contact Us" }}</a>
+    <a href="{{ about_page.looking_to_button_link|default:'#' }}" class="px-8 py-3 bg-white text-green-600 font-semibold rounded-lg shadow hover:bg-gray-100 transition-all duration-300">{{ about_page.looking_to_button_text|default:"Contact Us" }}</a>
   </div>
 </section>
 
