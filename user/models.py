@@ -14,6 +14,7 @@ from utility.models import City, Locality
 class CustomUser(AbstractUser):
     user_type_choices = (
         ('buyer', 'Buyer'),
+        ('saller', 'Saller'),
         ('agent', 'Agent'),
         ('admin', 'Administrator'),
     )

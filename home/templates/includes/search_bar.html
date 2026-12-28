@@ -1,228 +1,110 @@
 <style>
-  .hero-wrap{
-    position:relative;
-    overflow:hidden;
-  }
+  .hero-wrap{position:relative;overflow:hidden;min-height:78vh;background:#1f2937}
+  .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+  .hero-slide.show{opacity:1}
+  .tab-btn{color:#fff;transition:background-color .3s,color .3s}
+  .tab-btn.active{background:#fff;color:#111827;box-shadow:0 4px 18px rgba(255,255,255,.2)}
+  .search-box{background:#fff;border:1px solid #e5e7eb}
+  .search-box:focus-within{border-color:#d4af37;box-shadow:0 0 0 4px rgba(212,175,55,.12)}
+  .hero-btn{background:#02814a;color:#fff;min-height:48px;transition:background-color .3s}
+  .hero-btn:hover{background:#026b3e}
 
-
-  .hero-slide{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    opacity:0;
-    transition:opacity 1s ease;
-  }
-
-  .hero-slide.show{
-    opacity:1;
-  }
-  .tab-btn.active{
-    background:#fff;
-    color:#111827;
-    box-shadow:0 4px 18px rgba(255,255,255,.2);
-  }
-
-  .search-box{
-    background:#fff;
-    border:1px solid #e5e7eb;
-    transition:.3s ease;
-  }
-
-  .search-box:focus-within{
-    border-color:#d4af37;
-    box-shadow:0 0 0 4px rgba(212,175,55,.12);
-  }
-
-  .search-btn{
-    background:#111827;
-    transition:.3s ease;
-  }
-
-  .search-btn:hover{
-    background:#000;
-  }
-
-  .stat-card{
-    background:rgba(255,255,255,.07);
-    backdrop-filter:blur(10px);
-    border:1px solid rgba(255,255,255,.08);
-  }
-
-  @media(max-width:640px){
-
-    .hero-heading{
-      font-size:2rem;
-      line-height:2.5rem;
-    }
-
-    .search-btn{
-      width:100%;
-      justify-content:center;
-    }
-
+  @media(max-width:767px){
+    .hero-wrap{min-height:520px}
+    .hero-wrap input{font-size:16px}
+    .hero-wrap .glass-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.35)}
   }
 </style>
 
-<!-- MAIN SECTION -->
-<section class="hero-wrap relative min-h-[78vh] flex items-end justify-center px-4 pb-16 md:pb-20">
+<section class="hero-wrap flex items-end justify-center px-4 pb-16 md:pb-20">
 
-  <!-- BG CAROUSEL -->
   <div class="absolute inset-0">
     <div id="heroSlides" class="absolute inset-0">
-      {% if slider %}
-        {% for rs in slider %}
-        <img src="{{rs.image.url}}" class="hero-slide show" alt="">
-        {% endfor %}
-      {% else %}
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" class="hero-slide show" alt="">
-      {% endif %}
+      {% for rs in slider %}
+        {% if forloop.first %}
+          <img src="{{ rs.image.url }}" class="hero-slide show" alt="Sudiksha Living property" width="1600" height="900" fetchpriority="high" decoding="async">
+        {% else %}
+          <img data-src="{{ rs.image.url }}" class="hero-slide" alt="" width="1600" height="900" decoding="async">
+        {% endif %}
+      {% empty %}
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=70"
+             srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=65 800w,
+                     https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75 1600w"
+             sizes="100vw" class="hero-slide show" alt="Modern home" width="1600" height="900" fetchpriority="high">
+      {% endfor %}
     </div>
     <div class="hero-overlay absolute inset-0"></div>
   </div>
 
-  <!-- CONTENT -->
   <div class="relative z-10 w-full max-w-5xl">
-
-
-    <!-- SEARCH CARD -->
     <div class="glass-card bg-white/35 rounded-md p-3 md:p-4 max-w-4xl mx-auto">
 
-      <!-- TOP BAR -->
-      <div class="relative flex items-center justify-center mb-2 md:pr-20">
-
-        <!-- CENTER TABS -->
+      <div class="flex justify-center mb-2">
         <div class="bg-white/10 p-1 rounded-lg flex gap-2">
-
-          <button onclick="switchTab('buy',this)" class="tab-btn border border-black/60 active font-bold px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-300">
-            Buy
-          </button>
-
-          <button onclick="switchTab('rent',this)" class="tab-btn border border-black/60 text-white font-bold px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-300">
-            Rent
-          </button>
-
+          <button type="button" data-tab="buy" class="tab-btn active border border-black/60 font-bold px-6 py-2 rounded-lg text-xs">Buy</button>
+          <button type="button" data-tab="rent" class="tab-btn border border-black/60 font-bold px-6 py-2 rounded-lg text-xs">Rent</button>
         </div>
-
       </div>
 
       <form id="buyForm" action="{% url 'search_projects' %}" method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-2">
-
-        <div class="bg-white rounded-md px-4 py-2.5 md:col-span-2 border border-white/10">
-
-          <label class="text-[14px] text-gray-500 font-semibold block mb-1">
-            Location
-          </label>
-
+        <div class="search-box rounded-md px-4 py-2.5 md:col-span-2">
+          <label for="buyQ" class="text-sm text-gray-600 font-semibold block mb-1">Location</label>
           <div class="flex items-center gap-2">
-
-            <i class="fa-solid fa-location-dot text-gray-400 text-sm"></i>
-
-            <input type="text" name="q" placeholder="Search Locality , City or Projects" class="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-400">
-
+            <i class="fa-solid fa-location-dot text-gray-400 text-sm" aria-hidden="true"></i>
+            <input id="buyQ" type="text" name="q" placeholder="Search Locality, City or Projects" class="w-full bg-transparent outline-none text-sm text-gray-700">
           </div>
-
         </div>
-
-        <!-- SEARCH BUTTON -->
-        <div class="flex items-stretch">
-
-          <button type="submit" class="font-bold w-full rounded-md bg-[#02AA5C] hover:bg-[#02CA6C] text-white flex items-center justify-center gap-2 px-1 py-3 text-md font-semibold transition-all duration-300 border border-white/10">
-            <i class="fa-solid fa-magnifying-glass text-md"></i>
-            Search Property
-          </button>
-
-        </div>
-
+        <button type="submit" class="hero-btn w-full rounded-md font-bold flex items-center justify-center gap-2 py-3">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search Property
+        </button>
       </form>
 
-      <form id="rentForm" action="{% url 'rent_list' %}" method="GET" class="hidden grid-cols-1 md:grid-cols-3 gap-3">
-
+      <form id="rentForm" action="{% url 'rent_list' %}" method="GET" class="hidden grid-cols-1 md:grid-cols-3 gap-2">
         <div class="search-box rounded-md px-4 py-2.5 md:col-span-2">
-
-          <label class="text-[14px] text-gray-500 font-medium block mb-1">
-            Rental Area
-          </label>
-
+          <label for="rentQ" class="text-sm text-gray-600 font-semibold block mb-1">Rental Area</label>
           <div class="flex items-center gap-2">
-
-            <i class="fa-solid fa-house text-gray-400 text-sm"></i>
-
-            <input type="text" name="q" placeholder="Search flats or PG" class="w-full outline-none text-sm text-gray-700">
-
+            <i class="fa-solid fa-house text-gray-400 text-sm" aria-hidden="true"></i>
+            <input id="rentQ" type="text" name="q" placeholder="Search flats or PG" class="w-full bg-transparent outline-none text-sm text-gray-700">
           </div>
-
         </div>
-
-        <!-- SEARCH BUTTON -->
-        <div class="flex items-stretch">
-
-          <button type="submit" class="font-bold w-full rounded-md bg-[#02AA5C] hover:bg-[#02CA6C] text-white flex items-center justify-center gap-2 px-1 py-3 text-md font-semibold transition-all duration-300 border border-white/10">
-            <i class="fa-solid fa-magnifying-glass text-sm"></i>
-            Search Rental
-          </button>
-
-        </div>
-
+        <button type="submit" class="hero-btn w-full rounded-md font-bold flex items-center justify-center gap-2 py-3">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search Rental
+        </button>
       </form>
 
     </div>
-
   </div>
-
 </section>
 
 <script>
+(function(){
+  const tabs = document.querySelectorAll(".tab-btn");
+  const forms = {buy: document.getElementById("buyForm"), rent: document.getElementById("rentForm")};
 
-  /* ===== HERO BG CAROUSEL ===== */
-  (function(){
-    const box = document.getElementById("heroSlides");
-    let i = 0;
-
-    setInterval(function(){
-      const slides = box.querySelectorAll(".hero-slide");
-      i = (i + 1) % slides.length;
-      slides.forEach(function(img, n){
-        img.classList.toggle("show", n === i);
-      });
-    }, 4000);
-  })();
-
-  /* ===== BUY / RENT TABS ===== */
-  let currentTab = "buy";
-
-  function switchTab(type,btn){
-
-    if(currentTab === type) return;
-
-    currentTab = type;
-
-    document.querySelectorAll(".tab-btn").forEach(button=>{
-      button.classList.remove("active");
-      button.classList.add("text-gray-600");
+  tabs.forEach(btn => btn.addEventListener("click", () => {
+    tabs.forEach(b => b.classList.toggle("active", b === btn));
+    Object.entries(forms).forEach(([name, form]) => {
+      const on = name === btn.dataset.tab;
+      form.classList.toggle("hidden", !on);
+      form.classList.toggle("grid", on);
     });
+  }));
 
-    btn.classList.add("active");
-    btn.classList.remove("text-white");
+  // Carousel sirf desktop/tablet par
+  const slides = document.querySelectorAll("#heroSlides .hero-slide");
+  if (slides.length < 2 || !window.matchMedia("(min-width: 768px)").matches) return;
 
-    const buyForm = document.getElementById("buyForm");
-    const rentForm = document.getElementById("rentForm");
-
-    if(type === "rent"){
-
-      buyForm.classList.add("hidden");
-      rentForm.classList.remove("hidden");
-      rentForm.classList.add("grid");
-
-    }else{
-
-      rentForm.classList.add("hidden");
-      buyForm.classList.remove("hidden");
-      buyForm.classList.add("grid");
-
-    }
-
-  }
-
+  let i = 0;
+  window.addEventListener("load", () => {
+    setInterval(() => {
+      const n = (i + 1) % slides.length;
+      const img = slides[n];
+      if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+      if (!img.complete || !img.naturalWidth) return; // load hone tak ruko
+      slides[i].classList.remove("show");
+      img.classList.add("show");
+      i = n;
+    }, 4000);
+  });
+})();
 </script>

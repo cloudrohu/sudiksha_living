@@ -2,7 +2,7 @@
 {% load static %}
 {% load utility_tags %} 
 {% load humanize %} 
-{% block title %}{{ site_settings.meta_title|default:'Best Real Estate Deals' }}{% endblock %}
+{% block title %}{{ site_settings.meta_title }}{% endblock %}
 {% load date_extras %}
 {% block content %}
 
@@ -19,15 +19,15 @@
   }
 
   .property-pill:hover {
-    background: #c6a16e;
+    background: #2e8b45;
     color: white;
-    border-color: #c6a16e;
+    border-color: #2e8b45;
   }
 
   .property-pill.active {
-    background: #c6a16e;
+    background: #2e8b45;
     color: white;
-    border-color: #c6a16e;
+    border-color: #2e8b45;
   }
    .filter-pill {
     padding: 8px 12px;
@@ -39,15 +39,15 @@
   }
 
   .filter-pill:hover {
-    background: #c6a16e;
+    background: #2e8b45;
     color: white;
-    border-color: #c6a16e;
+    border-color: #2e8b45;
   }
 
   .filter-pill.active {
-    background: #c6a16e;
+    background: #2e8b45;
     color: white;
-    border-color: #c6a16e;
+    border-color: #2e8b45;
   }
   @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.95); }
@@ -56,13 +56,26 @@
   .animate-fadeIn {
     animation: fadeIn 0.2s ease-out;
   }
-</style>
+  /* ===== Glitter Green ===== */
+  .bg-\[\#2e8b45\],
+  .property-pill:hover,
+  .property-pill.active,
+  .filter-pill:hover,
+  input:checked + .filter-pill {
+    background-image: linear-gradient(135deg, #1f6b33 0%, #2e8b45 30%, #6fcf84 50%, #2e8b45 70%, #1f6b33 100%);
+    background-size: 200% auto;
+    color: #fff;
+    transition: background-position 0.5s ease;
+  }
 
+  .bg-\[\#2e8b45\]:hover {
+    background-position: right center;
+  }
+</style>
 
 <!-- ============== Main Container ============== -->
 <main>
 
-  <!-- ============== LEFT AND RIGHT CONTAINER ============== -->
   <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6 px-4">
 
     <!-- ============== LEFT BAR ============== -->
@@ -143,10 +156,10 @@
                   <div class="mt-4 flex gap-4">
 
                     <!-- Min Input -->
-                    <input type="number" placeholder="min" class="w-full border border-gray-300 rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-[#c6a16e] focus:border-[#c6a16e] outline-none">
+                    <input type="number" placeholder="min" class="w-full border border-gray-300 rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-[#2e8b45] focus:border-[#2e8b45] outline-none">
 
                     <!-- Max Input -->
-                    <input type="number" placeholder="max" class="w-full border border-gray-300 rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-[#c6a16e] focus:border-[#c6a16e] outline-none">
+                    <input type="number" placeholder="max" class="w-full border border-gray-300 rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-[#2e8b45] focus:border-[#2e8b45] outline-none">
 
                   </div>
 
@@ -177,7 +190,7 @@
                     <label class="cursor-pointer p-2">
                       <input type="checkbox" name="tenant" value="{{ tenant.id }}" class="hidden peer p-2" {% if tenant.id|stringformat:"s" in selected_tenants %}checked{% endif %}>
 
-                      <span class="filter-pill peer-checked:bg-[#c6a16e] peer-checked:text-white p-2 border border-gray-300 rounded-full text-sm">
+                      <span class="filter-pill peer-checked:bg-[#2e8b45] peer-checked:text-white p-2 border border-gray-300 rounded-full text-sm">
                         + {{ tenant.name }}
                       </span>
                     </label>
@@ -212,7 +225,7 @@
                   <label class="cursor-pointer p-1">
                     <input type="checkbox" name="posted_by" value="{{ value }}" class="hidden peer" {% if value in selected_posted_by %}checked{% endif %}>
 
-                    <span class="filter-pill peer-checked:bg-[#c6a16e] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
+                    <span class="filter-pill peer-checked:bg-[#2e8b45] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
                       + {{ label }}
                     </span>
                   </label>
@@ -256,7 +269,7 @@
                     <label class="cursor-pointer pb-1">
                       <input type="checkbox" name="furnishing" value="{{ item.id }}" class="hidden peer" {% if item.id|stringformat:"s" in selected_furnishing %}checked{% endif %}>
 
-                      <span class="filter-pill peer-checked:bg-[#c6a16e] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
+                      <span class="filter-pill peer-checked:bg-[#2e8b45] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
                         + {{ item.name }}
                       </span>
                     </label>
@@ -291,7 +304,7 @@
                     <label class="cursor-pointer">
                       <input type="checkbox" name="bathroom" value="{{ value }}" class="hidden peer" {% if value in selected_bathrooms %}checked{% endif %}>
 
-                      <span class="filter-pill peer-checked:bg-[#c6a16e] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
+                      <span class="filter-pill peer-checked:bg-[#2e8b45] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
                         {{ label }}
                       </span>
                     </label>
@@ -337,7 +350,7 @@
                     <label class="cursor-pointer">
                       <input type="checkbox" name="available_from" value="{{ value }}" class="hidden peer" {% if value in selected_available_from %}checked{% endif %}>
 
-                      <span class="filter-pill peer-checked:bg-[#c6a16e] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
+                      <span class="filter-pill peer-checked:bg-[#2e8b45] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
                         + {{ label }}
                       </span>
                     </label>
@@ -372,7 +385,7 @@
                     <label class="cursor-pointer">
                       <input type="checkbox" name="age" value="{{ value }}" class="hidden peer" {% if value in selected_age %}checked{% endif %}>
 
-                      <span class="filter-pill peer-checked:bg-[#c6a16e] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
+                      <span class="filter-pill peer-checked:bg-[#2e8b45] peer-checked:text-white px-4 py-2 border border-gray-300 rounded-full text-sm">
                         {{ label }}
                       </span>
                     </label>
@@ -386,7 +399,7 @@
               </div>
 
 
-              <button type="submit" class="w-full bg-[#c6a16e] hover:bg-[#b8935f] text-white font-bold py-3 rounded mt-4 transition">
+              <button type="submit" class="w-full bg-[#2e8b45] hover:bg-[#b8935f] text-white font-bold py-3 rounded mt-4 transition">
                 SEARCH
               </button>
 
@@ -448,20 +461,20 @@
     <!-- ============== PROPERTY LISTING ============== -->
       <div class="lg:col-span-2 space-y-6">
 
-          <div class="flex items-center gap-2 bg-white shadow p-3 rounded mb-4">
-            
-            <!-- List Button -->
-            <button id="listViewBtn" class="bg-[#c6a16e] text-white p-2 rounded border border-[#c6a16e]">
-              <i class="fas fa-list"></i>
-            </button>
+        <div class="flex items-center gap-2 bg-white shadow p-3 rounded mb-4">
+          
+          <!-- List Button -->
+          <button id="listViewBtn" class="bg-[#2e8b45] text-white p-2 rounded border border-[#2e8b45]">
+            <i class="fas fa-list"></i>
+          </button>
 
-            <!-- Grid Button -->
-            <button id="gridViewBtn" class="bg-[#c6a16e] text-gray-700 p-2 rounded border border-[#c6a16e]">
-              <i class="fas fa-th"></i>
-            </button>
+          <!-- Grid Button -->
+          <button id="gridViewBtn" class="bg-[#2e8b45] text-gray-700 p-2 rounded border border-[#2e8b45]">
+            <i class="fas fa-th"></i>
+          </button>
 
-            <span class="font-semibold text-[#CBAA7B]">Properties</span>
-          </div>
+          <span class="font-semibold text-[#CBAA7B]">Properties</span>
+        </div>
 
         <filter-section>
 
@@ -516,12 +529,11 @@
             </div>
 
             <!-- More Filters Button -->
-            <button id="moreFiltersBtn"
-              class="text-orange-600 font-semibold underline text-sm ml-auto">More Filters</button>
+            <button id="moreFiltersBtn" class="text-orange-600 font-semibold underline text-sm ml-auto">More Filters</button>
 
             <!-- Submit -->
             <button
-              class="bg-[#c6a16e] text-white px-4 py-2 rounded hover:bg-[#c6a16e] text-sm font-semibold">
+              class="bg-[#2e8b45] text-white px-4 py-2 rounded hover:bg-[#2e8b45] text-sm font-semibold">
               Filter
             </button>
           </div>
@@ -571,7 +583,7 @@
             <!-- Bottom Buttons -->
             <div class="flex justify-between items-center mt-4">
               <button id="closeFilters" class="text-sm text-blue-600">Clear Filters & Close</button>
-              <button class="bg-[#c6a16e] px-4 py-2 rounded text-white font-semibold">
+              <button class="bg-[#2e8b45] px-4 py-2 rounded text-white font-semibold">
                 Show Properties
               </button>
             </div>
@@ -592,7 +604,7 @@
 
             {% for property in properties %}
 
-            <div class="group relative flex flex-col sm:flex-row bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-xl hover:border-[#c6a16e] transition-all duration-300 overflow-hidden">
+            <div class="group relative flex flex-col sm:flex-row bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-xl hover:border-[#2e8b45] transition-all duration-300 overflow-hidden">
 
               <!-- IMAGE SECTION -->
               <div class="relative w-full sm:w-64 flex-shrink-0 p-3">
@@ -608,7 +620,7 @@
                 </div>
 
                 <div class="absolute top-4 p-2 left-4 flex flex-col gap-1.5">
-                  <span class="bg-[#c6a16e] text-white text-[9px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-md shadow">
+                  <span class="bg-[#2e8b45] text-white text-[9px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-md shadow">
                     For Rent
                   </span>
                 </div>
@@ -620,12 +632,12 @@
                 <div>
 
                   <!-- LOCATION -->
-                  <p class="text-[11px] uppercase tracking-widest text-[#c6a16e] font-semibold">
+                  <p class="text-[11px] uppercase tracking-widest text-[#2e8b45] font-semibold">
                     {{ property.locality.name }} • {{ property.city.name }}
                   </p>
 
                   <!-- TITLE -->
-                  <h2 class="text-lg font-semibold text-gray-800 mt-1 leading-snug group-hover:text-[#c6a16e] transition">
+                  <h2 class="text-lg font-semibold text-gray-800 mt-1 leading-snug group-hover:text-[#2e8b6a] transition">
                     {{ property.title }}
                   </h2>
 
@@ -643,28 +655,28 @@
                   <div class="flex flex-wrap items-center gap-3 mt-3 text-xs text-gray-600">
 
                     <div class="flex items-center gap-1.5">
-                      <i class="fas fa-bed text-[#c6a16e] text-xs"></i>
+                      <i class="fas fa-bed text-[#2e8b45] text-xs"></i>
                       <span><strong>{{ property.bedrooms }}</strong> BHK</span>
                     </div>
 
                     <span class="text-gray-300">|</span>
 
                     <div class="flex items-center gap-1.5">
-                      <i class="fas fa-bath text-[#c6a16e] text-xs"></i>
+                      <i class="fas fa-bath text-[#2e8b45] text-xs"></i>
                       <span><strong>{{ property.bathrooms }}</strong> Baths</span>
                     </div>
 
                     <span class="text-gray-300">|</span>
 
                     <div class="flex items-center gap-1.5">
-                      <i class="fas fa-ruler-combined text-[#c6a16e] text-xs"></i>
+                      <i class="fas fa-ruler-combined text-[#2e8b45] text-xs"></i>
                       <span>{{ property.super_area }} sqft</span>
                     </div>
 
                     {% if property.furnishing_type %}
                     <span class="text-gray-300">|</span>
                     <div class="flex items-center gap-1.5">
-                      <i class="fas fa-couch text-[#c6a16e] text-xs"></i>
+                      <i class="fas fa-couch text-[#2e8b45] text-xs"></i>
                       <span>{{ property.furnishing_type }}</span>
                     </div>
                     {% endif %}
@@ -683,17 +695,17 @@
                 <!-- BOTTOM CTA -->
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-1">
 
-                <div class="text-[12px] text-gray-500 font-bold mt-2">
-                    Listed {{ property.created_at|smart_date }} By {{property.posted_by}}
-                </div>
+                  <div class="text-[12px] text-gray-500 font-bold mt-2">
+                      Listed {{ property.created_at|smart_date }} By {{property.posted_by}}
+                  </div>
 
                   <div class="flex gap-2">
 
-                      <a href="{% url 'rental_detail' property.slug %}" target="_blank" class="px-3 py-2 border border-[#c6a16e] text-[#c6a16e] rounded-lg hover:bg-[#f9f6f0] transition text-xs font-semibold">
+                      <a href="{% url 'rental_detail' property.slug %}" target="_blank" class="px-3 py-2 border border-[#2e8b45] text-[#2e8b45] rounded-lg hover:bg-[#f9f6f0] transition text-xs font-semibold">
                         <i class="fas fa-eye text-xs"></i> View Details
                       </a>
 
-                    <button onclick="openModal()" class="px-4 py-2 bg-[#c6a16e] text-white rounded-lg hover:opacity-90 transition flex items-center gap-1 text-xs font-semibold shadow">
+                    <button onclick="openModal()" class="px-4 py-2 bg-[#2e8b45] text-white rounded-lg hover:opacity-90 transition flex items-center gap-1 text-xs font-semibold shadow">
                         <i class="fas fa-phone text-[10px]"></i> Contact
                     </button>
 
@@ -717,107 +729,109 @@
 
         <div id="gridView" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-6xl mx-auto p-4">
 
-        {% for property in properties %}
+          {% for property in properties %}
 
-        <div class="group bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-xl hover:border-[#c6a16e] transition-all duration-300 overflow-hidden">
+          <div class="group bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-xl hover:border-[#2e8b45] transition-all duration-300 overflow-hidden">
 
-          <!-- Image -->
-          <div class="relative h-52 overflow-hidden">
+            <!-- Image -->
+            <div class="relative h-52 overflow-hidden">
 
-            {% if property.image %}
-              <img src="{{ property.image.url }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="{{ property.title }}">
-            {% else %}
-              <img src="https://via.placeholder.com/400x300" class="w-full h-full object-cover" alt="No Image">
-            {% endif %}
+              {% if property.image %}
+                <img src="{{ property.image.url }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="{{ property.title }}">
+              {% else %}
+                <img src="https://via.placeholder.com/400x300" class="w-full h-full object-cover" alt="No Image">
+              {% endif %}
 
-            <!-- Badges -->
-            <div class="absolute top-2 left-2 flex flex-col gap-1.5">
-              <span class="bg-[#c6a16e] text-white text-[9px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-md shadow">
-                For Rent
-              </span>
+              <!-- Badges -->
+              <div class="absolute top-2 left-2 flex flex-col gap-1.5">
+                <span class="bg-[#2e8b45] text-white text-[9px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-md shadow">
+                  For Rent
+                </span>
+              </div>
+
+              <!-- Wishlist Icon -->
+              <button class="absolute top-2 right-2 w-8 h-8 bg-white/90 rounded-full flex items-center justify-center text-gray-600 hover:text-red-500 transition shadow">
+                <i class="far fa-heart text-sm"></i>
+              </button>
+
             </div>
 
-            <!-- Wishlist Icon -->
-            <button class="absolute top-2 right-2 w-8 h-8 bg-white/90 rounded-full flex items-center justify-center text-gray-600 hover:text-red-500 transition shadow">
-              <i class="far fa-heart text-sm"></i>
-            </button>
+            <!-- Content -->
+            <div class="p-4">
 
-          </div>
+              <!-- Location -->
+              <p class="text-[11px] uppercase tracking-widest text-[#2e8b45] font-semibold">
+                {{ property.locality.name }} • {{ property.city.name }}
+              </p>
 
-          <!-- Content -->
-          <div class="p-4">
+              <!-- Title -->
+              <h2 class="text-base font-semibold text-gray-800 mt-1 group-hover:text-[#2e8b45] transition">
+                {{ property.title }}
+              </h2>
 
-            <!-- Location -->
-            <p class="text-[11px] uppercase tracking-widest text-[#c6a16e] font-semibold">
-              {{ property.locality.name }} • {{ property.city.name }}
-            </p>
-
-            <!-- Title -->
-            <h2 class="text-base font-semibold text-gray-800 mt-1 group-hover:text-[#c6a16e] transition">
-              {{ property.title }}
-            </h2>
-
-            <!-- Rent -->
-            {% if property.rent_details %}
-            <div class="mt-2 inline-flex items-baseline gap-1.5 bg-[#f9f6f0] px-3 py-1 rounded-lg">
-              <span class="text-lg font-bold text-gray-900">
-                ₹{{ property.rent_details.monthly_rent|floatformat:0 }}
-              </span>
-              <span class="text-xs text-gray-500">/month</span>
-            </div>
-            {% endif %}
-
-            <!-- Features -->
-            <div class="flex flex-wrap items-center gap-2 mt-3 text-xs text-gray-600">
-
-              <div class="flex items-center gap-1">
-                <i class="fas fa-bed text-[#c6a16e] text-xs"></i>
-                <span>{{ property.bedrooms }} BHK</span>
-              </div>
-
-              <span class="text-gray-300">|</span>
-
-              <div class="flex items-center gap-1">
-                <i class="fas fa-bath text-[#c6a16e] text-xs"></i>
-                <span>{{ property.bathrooms }} Baths</span>
-              </div>
-
-              <span class="text-gray-300">|</span>
-
-              <div class="flex items-center gap-1">
-                <i class="fas fa-ruler-combined text-[#c6a16e] text-xs"></i>
-                <span>{{ property.super_area }} sqft</span>
-              </div>
-
-              {% if property.furnishing_type %}
-              <span class="text-gray-300">|</span>
-              <div class="flex items-center gap-1">
-                <i class="fas fa-couch text-[#c6a16e] text-xs"></i>
-                <span>{{ property.furnishing_type }}</span>
+              <!-- Rent -->
+              {% if property.rent_details %}
+              <div class="mt-2 inline-flex items-baseline gap-1.5 bg-[#f9f6f0] px-3 py-1 rounded-lg">
+                <span class="text-lg font-bold text-gray-900">
+                  ₹{{ property.rent_details.monthly_rent|floatformat:0 }}
+                </span>
+                <span class="text-xs text-gray-500">/month</span>
               </div>
               {% endif %}
 
-            </div>
+              <!-- Features -->
+              <div class="flex flex-wrap items-center gap-2 mt-3 text-xs text-gray-600">
 
-            <!-- Short Description -->
-            {% if property.about_section %}
-            <p class="text-gray-600 text-xs mt-3 leading-relaxed">
-              {{ property.about_section.about_description|truncatewords:15 }}
-            </p>
-            {% endif %}
+                <div class="flex items-center gap-1">
+                  <i class="fas fa-bed text-[#2e8b45] text-xs"></i>
+                  <span>{{ property.bedrooms }} BHK</span>
+                </div>
 
-            <!-- Bottom CTA -->
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-3 gap-2">
+                <span class="text-gray-300">|</span>
 
-              <div class="flex gap-2">
+                <div class="flex items-center gap-1">
+                  <i class="fas fa-bath text-[#2e8b45] text-xs"></i>
+                  <span>{{ property.bathrooms }} Baths</span>
+                </div>
 
-                <a href="{% url 'rental_detail' property.slug %}" class="px-3 py-2 border border-[#c6a16e] text-[#c6a16e] rounded-lg hover:bg-[#f9f6f0] transition text-xs font-semibold">
-                  <i class="fas fa-eye text-xs"></i> View Details
-                </a>
+                <span class="text-gray-300">|</span>
 
-                <a href="{% url 'rental_detail' property.slug %}" class="px-4 py-2 bg-[#c6a16e] text-white rounded-lg hover:opacity-90 transition flex items-center gap-1 text-xs font-semibold shadow">
-                  <i class="fas fa-phone text-[10px]"></i> Contact
-                </a>
+                <div class="flex items-center gap-1">
+                  <i class="fas fa-ruler-combined text-[#2e8b45] text-xs"></i>
+                  <span>{{ property.super_area }} sqft</span>
+                </div>
+
+                {% if property.furnishing_type %}
+                <span class="text-gray-300">|</span>
+                <div class="flex items-center gap-1">
+                  <i class="fas fa-couch text-[#2e8b45] text-xs"></i>
+                  <span>{{ property.furnishing_type }}</span>
+                </div>
+                {% endif %}
+
+              </div>
+
+              <!-- Short Description -->
+              {% if property.about_section %}
+              <p class="text-gray-600 text-xs mt-3 leading-relaxed">
+                {{ property.about_section.about_description|truncatewords:15 }}
+              </p>
+              {% endif %}
+
+              <!-- Bottom CTA -->
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-3 gap-2">
+
+                <div class="flex gap-2">
+
+                  <a href="{% url 'rental_detail' property.slug %}" class="px-3 py-2 border border-[#2e8b45] text-[#2e8b45] rounded-lg hover:bg-[#f9f6f0] transition text-xs font-semibold">
+                    <i class="fas fa-eye text-xs"></i> View Details
+                  </a>
+
+                  <a href="{% url 'rental_detail' property.slug %}" class="px-4 py-2 bg-[#2e8b45] text-white rounded-lg hover:opacity-90 transition flex items-center gap-1 text-xs font-semibold shadow">
+                    <i class="fas fa-phone text-[10px]"></i> Contact
+                  </a>
+
+                </div>
 
               </div>
 
@@ -825,15 +839,13 @@
 
           </div>
 
-        </div>
+          {% empty %}
 
-        {% empty %}
+          <div class="col-span-2 text-center py-10 text-gray-500">
+            No Rental Properties Available.
+          </div>
 
-        <div class="col-span-2 text-center py-10 text-gray-500">
-          No Rental Properties Available.
-        </div>
-
-        {% endfor %}
+          {% endfor %}
 
         </div>
 
@@ -841,11 +853,9 @@
     <!-- ============== PROPERTY LISTING END ============== -->
 
   </div>
-  <!-- ============== LEFT AND RIGHT CONTAINER END============== -->
 
   <div id="paginationWrapper" class="flex justify-center mt-10 space-x-3"></div>
 
-  <!-- ============== CONTACT MODAL ============== -->
   <div id="contactModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
 
     <div class="bg-white w-full max-w-md rounded-md shadow-2xl p-6 relative animate-fadeIn">
@@ -865,29 +875,29 @@
         <!-- Name -->
         <div>
           <label class="text-sm font-semibold text-gray-600">Name</label>
-          <input type="text" class="w-full border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-[#c6a16e] outline-none" placeholder="Your Name">
+          <input type="text" class="w-full border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-[#2e8b45] outline-none" placeholder="Your Name">
         </div>
 
         <!-- Email -->
         <div>
           <label class="text-sm font-semibold text-gray-600">Email</label>
-          <input type="email"  class="w-full border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-[#c6a16e] outline-none"  placeholder="Your Email">
+          <input type="email"  class="w-full border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-[#2e8b45] outline-none"  placeholder="Your Email">
         </div>
 
         <!-- Phone -->
         <div>
           <label class="text-sm font-semibold text-gray-600">Phone</label>
-          <input type="tel" class="w-full border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-[#c6a16e] outline-none" placeholder="Your Phone">
+          <input type="tel" class="w-full border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-[#2e8b45] outline-none" placeholder="Your Phone">
         </div>
 
         <!-- Enquiry -->
         <div>
           <label class="text-sm font-semibold text-gray-600">Enquiry</label>
-          <textarea rows="3" class="w-full border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-[#c6a16e] outline-none" placeholder="I am interested in this property..."></textarea>
+          <textarea rows="3" class="w-full border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-[#2e8b45] outline-none" placeholder="I am interested in this property..."></textarea>
         </div>
 
         <!-- Submit -->
-        <button type="submit"  class="w-full bg-[#c6a16e] text-white py-2 rounded-lg font-semibold hover:bg-[#b8935f] transition">
+        <button type="submit"  class="w-full bg-[#2e8b45] text-white py-2 rounded-lg font-semibold hover:bg-[#b8935f] transition">
           Send Enquiry
         </button>
 
@@ -895,172 +905,170 @@
 
     </div>
   </div>
-  <!-- ============== CONTACT MODAL END ============== -->
 
 </main>
 <!-- ============== Main Container END ============== -->
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
+  document.addEventListener("DOMContentLoaded", function() {
 
-  /* ================= TOGGLE FUNCTIONS ================= */
+    /* ================= TOGGLE FUNCTIONS ================= */
 
-  function toggleSection(contentId, iconId, maxHeight = "max-h-96") {
-    const content = document.getElementById(contentId);
-    const icon = document.getElementById(iconId);
-
-    if (!content || !icon) return;
-
-    content.classList.toggle("max-h-0");
-    content.classList.toggle("opacity-0");
-    content.classList.toggle(maxHeight);
-    content.classList.toggle("opacity-100");
-    icon.classList.toggle("rotate-180");
-  }
-
-  window.toggleBudget = function () {
-    toggleSection("budgetContent", "budgetIcon", "max-h-40");
-  };
-
-  window.toggleProperty = function () {
-    toggleSection("propertyContent", "propertyIcon");
-  };
-
-  window.toggleAvailable = function () {
-    toggleSection("availableContent", "availableIcon");
-  };
-
-  window.togglePosted = function () {
-    toggleSection("postedContent", "postedIcon");
-  };
-
-  window.toggleFurnish = function () {
-    toggleSection("furnishContent", "furnishIcon");
-  };
-
-  window.toggleSection = toggleSection;
-
-
-  /* ================= LOCALITY SEARCH ================= */
-
-  window.filterLocality = function () {
-    const input = document.getElementById("localitySearch").value.toLowerCase();
-    const items = document.querySelectorAll(".locality-item");
-
-    items.forEach(item => {
-      const text = item.innerText.toLowerCase();
-      item.style.display = text.includes(input) ? "flex" : "none";
-    });
-  };
-
-  window.clearLocalityOnly = function () {
-    document.querySelectorAll(".locality-check").forEach(cb => {
-      cb.checked = false;
-    });
-  };
-
-
-  /* ================= DOM READY ================= */
-
-  document.addEventListener("DOMContentLoaded", function () {
-
-    /* ===== PROPERTY PILL ACTIVE ===== */
-    document.querySelectorAll(".property-pill").forEach(btn => {
-      btn.addEventListener("click", function () {
-        this.classList.toggle("active");
-      });
-    });
-
-    document.querySelectorAll(".filter-pill").forEach(btn => {
-      btn.addEventListener("click", function () {
-        this.classList.toggle("active");
-      });
-    });
-
-
-    /* ===== AUTO OPEN FILTER IF CHECKED ===== */
-
-    function autoOpenIfChecked(sectionId, iconId, maxHeight = "max-h-96") {
-      const section = document.getElementById(sectionId);
+    function toggleSection(contentId, iconId, maxHeight = "max-h-96") {
+      const content = document.getElementById(contentId);
       const icon = document.getElementById(iconId);
 
-      if (!section) return;
+      if (!content || !icon) return;
 
-      const hasChecked = section.querySelector("input[type='checkbox']:checked");
+      content.classList.toggle("max-h-0");
+      content.classList.toggle("opacity-0");
+      content.classList.toggle(maxHeight);
+      content.classList.toggle("opacity-100");
+      icon.classList.toggle("rotate-180");
+    }
 
-      if (hasChecked) {
-        section.classList.remove("max-h-0", "opacity-0");
-        section.classList.add(maxHeight, "opacity-100");
+    window.toggleBudget = function () {
+      toggleSection("budgetContent", "budgetIcon", "max-h-40");
+    };
 
-        if (icon) {
-          icon.classList.add("rotate-180");
+    window.toggleProperty = function () {
+      toggleSection("propertyContent", "propertyIcon");
+    };
+
+    window.toggleAvailable = function () {
+      toggleSection("availableContent", "availableIcon");
+    };
+
+    window.togglePosted = function () {
+      toggleSection("postedContent", "postedIcon");
+    };
+
+    window.toggleFurnish = function () {
+      toggleSection("furnishContent", "furnishIcon");
+    };
+
+    window.toggleSection = toggleSection;
+
+
+    /* ================= LOCALITY SEARCH ================= */
+
+    window.filterLocality = function () {
+      const input = document.getElementById("localitySearch").value.toLowerCase();
+      const items = document.querySelectorAll(".locality-item");
+
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(input) ? "flex" : "none";
+      });
+    };
+
+    window.clearLocalityOnly = function () {
+      document.querySelectorAll(".locality-check").forEach(cb => {
+        cb.checked = false;
+      });
+    };
+
+
+    /* ================= DOM READY ================= */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      /* ===== PROPERTY PILL ACTIVE ===== */
+      document.querySelectorAll(".property-pill").forEach(btn => {
+        btn.addEventListener("click", function () {
+          this.classList.toggle("active");
+        });
+      });
+
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", function () {
+          this.classList.toggle("active");
+        });
+      });
+
+
+      /* ===== AUTO OPEN FILTER IF CHECKED ===== */
+
+      function autoOpenIfChecked(sectionId, iconId, maxHeight = "max-h-96") {
+        const section = document.getElementById(sectionId);
+        const icon = document.getElementById(iconId);
+
+        if (!section) return;
+
+        const hasChecked = section.querySelector("input[type='checkbox']:checked");
+
+        if (hasChecked) {
+          section.classList.remove("max-h-0", "opacity-0");
+          section.classList.add(maxHeight, "opacity-100");
+
+          if (icon) {
+            icon.classList.add("rotate-180");
+          }
         }
       }
+
+      // 🔥 Apply to all accordion sections
+      autoOpenIfChecked("localityBody", "localityArrow");
+      autoOpenIfChecked("availableContent", "availableIcon");
+      autoOpenIfChecked("postedContent", "postedIcon");
+      autoOpenIfChecked("furnishContent", "furnishIcon");
+      autoOpenIfChecked("bathContent", "bathIcon");
+      autoOpenIfChecked("availableFromContent", "availableFromIcon");
+      autoOpenIfChecked("ageContent", "ageIcon");
+
+    });
+
+    /* ================= LIST / GRID VIEW ================= */
+
+    const listViewBtn = document.getElementById("listViewBtn");
+    const gridViewBtn = document.getElementById("gridViewBtn");
+    const listView = document.getElementById("listView");
+    const gridView = document.getElementById("gridView");
+
+    if (listViewBtn && gridViewBtn && listView && gridView) {
+
+      listViewBtn.addEventListener("click", () => {
+        listView.classList.remove("hidden");
+        gridView.classList.add("hidden");
+
+        listViewBtn.classList.add("bg-[#2e8b45]", "text-white");
+        gridViewBtn.classList.remove("bg-[#2e8b45]", "text-white");
+      });
+
+      gridViewBtn.addEventListener("click", () => {
+        gridView.classList.remove("hidden");
+        listView.classList.add("hidden");
+
+        gridViewBtn.classList.add("bg-[#2e8b45]", "text-white");
+        listViewBtn.classList.remove("bg-[#2e8b45]", "text-white");
+      });
     }
 
-    // 🔥 Apply to all accordion sections
-    autoOpenIfChecked("localityBody", "localityArrow");
-    autoOpenIfChecked("availableContent", "availableIcon");
-    autoOpenIfChecked("postedContent", "postedIcon");
-    autoOpenIfChecked("furnishContent", "furnishIcon");
-    autoOpenIfChecked("bathContent", "bathIcon");
-    autoOpenIfChecked("availableFromContent", "availableFromIcon");
-    autoOpenIfChecked("ageContent", "ageIcon");
+
+    /* ================= MODAL ================= */
+
+    window.openModal = function() {
+      const modal = document.getElementById("contactModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeModal = function() {
+      const modal = document.getElementById("contactModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("contactModal");
+      if (modal && event.target === modal) {
+        closeModal();
+      }
+    };
 
   });
-
-  /* ================= LIST / GRID VIEW ================= */
-
-  const listViewBtn = document.getElementById("listViewBtn");
-  const gridViewBtn = document.getElementById("gridViewBtn");
-  const listView = document.getElementById("listView");
-  const gridView = document.getElementById("gridView");
-
-  if (listViewBtn && gridViewBtn && listView && gridView) {
-
-    listViewBtn.addEventListener("click", () => {
-      listView.classList.remove("hidden");
-      gridView.classList.add("hidden");
-
-      listViewBtn.classList.add("bg-[#c6a16e]", "text-white");
-      gridViewBtn.classList.remove("bg-[#c6a16e]", "text-white");
-    });
-
-    gridViewBtn.addEventListener("click", () => {
-      gridView.classList.remove("hidden");
-      listView.classList.add("hidden");
-
-      gridViewBtn.classList.add("bg-[#c6a16e]", "text-white");
-      listViewBtn.classList.remove("bg-[#c6a16e]", "text-white");
-    });
-  }
-
-
-  /* ================= MODAL ================= */
-
-  window.openModal = function() {
-    const modal = document.getElementById("contactModal");
-    if (!modal) return;
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  };
-
-  window.closeModal = function() {
-    const modal = document.getElementById("contactModal");
-    if (!modal) return;
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-  };
-
-  window.onclick = function(event) {
-    const modal = document.getElementById("contactModal");
-    if (modal && event.target === modal) {
-      closeModal();
-    }
-  };
-
-});
-
 </script>
 
 {% endblock %}
