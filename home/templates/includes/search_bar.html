@@ -41,8 +41,8 @@
 
       <div class="flex justify-center mb-2">
         <div class="bg-white/10 p-1 rounded-lg flex gap-2">
-          <button type="button" data-tab="buy" class="tab-btn active border border-black/60 font-bold px-6 py-2 rounded-lg text-xs">Buy</button>
-          <button type="button" data-tab="rent" class="tab-btn border border-black/60 font-bold px-6 py-2 rounded-lg text-xs">Rent</button>
+          <button type="button" data-tab="buy" class="tab-btn active bg-black/30 border border-black/60 font-bold px-6 py-2 rounded-lg text-xs">Buy</button>
+          <button type="button" data-tab="rent" class="tab-btn border bg-black/20 border-black/60 font-bold px-6 py-2 rounded-lg text-xs">Rent</button>
         </div>
       </div>
 
@@ -77,34 +77,34 @@
 </section>
 
 <script>
-(function(){
-  const tabs = document.querySelectorAll(".tab-btn");
-  const forms = {buy: document.getElementById("buyForm"), rent: document.getElementById("rentForm")};
+  (function(){
+    const tabs = document.querySelectorAll(".tab-btn");
+    const forms = {buy: document.getElementById("buyForm"), rent: document.getElementById("rentForm")};
 
-  tabs.forEach(btn => btn.addEventListener("click", () => {
-    tabs.forEach(b => b.classList.toggle("active", b === btn));
-    Object.entries(forms).forEach(([name, form]) => {
-      const on = name === btn.dataset.tab;
-      form.classList.toggle("hidden", !on);
-      form.classList.toggle("grid", on);
+    tabs.forEach(btn => btn.addEventListener("click", () => {
+      tabs.forEach(b => b.classList.toggle("active", b === btn));
+      Object.entries(forms).forEach(([name, form]) => {
+        const on = name === btn.dataset.tab;
+        form.classList.toggle("hidden", !on);
+        form.classList.toggle("grid", on);
+      });
+    }));
+
+    // Carousel sirf desktop/tablet par
+    const slides = document.querySelectorAll("#heroSlides .hero-slide");
+    if (slides.length < 2 || !window.matchMedia("(min-width: 768px)").matches) return;
+
+    let i = 0;
+    window.addEventListener("load", () => {
+      setInterval(() => {
+        const n = (i + 1) % slides.length;
+        const img = slides[n];
+        if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+        if (!img.complete || !img.naturalWidth) return; // load hone tak ruko
+        slides[i].classList.remove("show");
+        img.classList.add("show");
+        i = n;
+      }, 4000);
     });
-  }));
-
-  // Carousel sirf desktop/tablet par
-  const slides = document.querySelectorAll("#heroSlides .hero-slide");
-  if (slides.length < 2 || !window.matchMedia("(min-width: 768px)").matches) return;
-
-  let i = 0;
-  window.addEventListener("load", () => {
-    setInterval(() => {
-      const n = (i + 1) % slides.length;
-      const img = slides[n];
-      if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
-      if (!img.complete || !img.naturalWidth) return; // load hone tak ruko
-      slides[i].classList.remove("show");
-      img.classList.add("show");
-      i = n;
-    }, 4000);
-  });
-})();
+  })();
 </script>
